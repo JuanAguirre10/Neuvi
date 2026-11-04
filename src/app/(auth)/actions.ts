@@ -9,6 +9,7 @@ import { createAdminSession } from "@/lib/platform-auth";
 import { emailInUse } from "@/lib/accounts";
 import { type ActionState, formToObject, fromZodError } from "@/lib/action-state";
 import { SUSPENDED_MESSAGE, TRIAL_DAYS } from "@/features/configuracion/plans";
+import { LEGAL_VERSION } from "@/lib/legal";
 
 const loginSchema = z.object({
   email: z.email({ error: "Ingresa un correo válido." }).transform((v) => v.toLowerCase()),
@@ -76,7 +77,7 @@ const registerSchema = z.object({
     .regex(/^\+?[\d\s-]{9,15}$/, { error: "Ingresa un celular válido (9 dígitos)." }),
   password: z.string({ error: "Crea una contraseña." }).min(8, { error: "Mínimo 8 caracteres." }),
   attends: z.string().optional(),
-  consent: z.literal("on", { error: "Debes aceptar el tratamiento de datos para continuar." }),
+  consent: z.literal("on", { error: "Debes aceptar los términos y la política de privacidad para continuar." }),
 });
 
 export async function registerAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -103,7 +104,14 @@ export async function registerAction(_prev: ActionState, formData: FormData): Pr
             planCode: data.orgType,
             status: "PRUEBA",
             trialEndsAt: new Date(Date.now() + TRIAL_DAYS * 24 * 60 * 60 * 1000),
-            events: { create: { type: "ALTA", toPlan: data.orgType, detail: "Registro con prueba gratuita" } },
+            events: {
+              create: {
+                type: "ALTA",
+                toPlan: data.orgType,
+                // Constancia de aceptación: versión vigente de /terminos y /privacidad.
+                detail: `Registro con prueba gratuita · Aceptó términos y política de privacidad (versión ${LEGAL_VERSION})`,
+              },
+            },
           },
         },
       },

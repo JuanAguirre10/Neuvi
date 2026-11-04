@@ -55,7 +55,14 @@ export function SiteFooter() {
       <div className="border-t">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>© {year} Neuvi. Todos los derechos reservados.</p>
-          <p>Datos de salud protegidos conforme a la Ley N.º 29733.</p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/terminos" className="hover:text-primary">
+              Términos y condiciones
+            </Link>
+            <Link href="/privacidad" className="hover:text-primary">
+              Política de privacidad
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

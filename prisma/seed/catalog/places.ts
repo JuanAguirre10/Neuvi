@@ -1,6 +1,6 @@
 // Ciudades donde hay cuentas de Neuvi: distritos (agrupados por zona) y calles para direcciones.
 
-export type Region = "lima" | "arequipa" | "trujillo" | "cusco" | "piura" | "chiclayo" | "huancayo";
+export type Region = "lima" | "arequipa" | "trujillo" | "cusco" | "piura" | "chiclayo" | "huancayo" | "ica" | "tacna" | "cajamarca";
 
 type City = {
   /** Zonas de la ciudad: los pacientes suelen vivir en la zona del consultorio. */
@@ -59,6 +59,21 @@ export const CITIES: Record<Region, City> = {
   huancayo: {
     zones: [["Huancayo", "El Tambo", "Chilca"]],
     streets: ["Calle Real", "Av. Giráldez", "Jr. Puno", "Av. Ferrocarril", "Av. Huancavelica", "Jr. Ancash", "Av. Mariscal Castilla"],
+    sessionPrice: [55, 90],
+  },
+  ica: {
+    zones: [["Ica", "Parcona", "La Tinguiña", "Subtanjalla", "Los Aquijes"]],
+    streets: ["Av. San Martín", "Calle Lima", "Av. Matías Manzanilla", "Av. Municipalidad", "Calle Grau", "Av. Los Maestros", "Av. Cutervo", "Calle Bolívar"],
+    sessionPrice: [60, 100],
+  },
+  tacna: {
+    zones: [["Tacna", "Gregorio Albarracín Lanchipa", "Pocollay", "Ciudad Nueva", "Alto de la Alianza"]],
+    streets: ["Av. Bolognesi", "Av. San Martín", "Calle Zela", "Av. Pinto", "Av. Leguía", "Av. Jorge Basadre Grohmann", "Calle Arias Aragüez", "Av. Industrial"],
+    sessionPrice: [60, 100],
+  },
+  cajamarca: {
+    zones: [["Cajamarca", "Los Baños del Inca", "Llacanora"]],
+    streets: ["Jr. Amalia Puga", "Jr. del Comercio", "Av. Atahualpa", "Jr. Dos de Mayo", "Av. Vía de Evitamiento Norte", "Jr. Silva Santisteban", "Av. Hoyos Rubio"],
     sessionPrice: [55, 90],
   },
 };

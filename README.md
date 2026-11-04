@@ -26,7 +26,7 @@ Todos usan la contraseña **`neuvi2026`**.
 
 | Correo | Rol | Organización |
 |---|---|---|
-| `admin@bienestar.pe` | Administradora | Centro Psicológico Bienestar (prueba que vence en 5 días) |
+| `admin@bienestar.pe` | Administradora | Centro Psicológico Bienestar (prueba de 3 meses: le quedan 30 días) |
 | `recepcion@bienestar.pe` | Recepción | Centro Psicológico Bienestar |
 | `lucia@bienestar.pe` | Psicóloga (adultos) | Centro Psicológico Bienestar |
 | `diego@bienestar.pe` | Psicólogo (infantil) | Centro Psicológico Bienestar |
@@ -43,7 +43,7 @@ Equipo de Neuvi (panel `/admin`), con la misma contraseña:
 | `finanzas@neuvi.pe` | Finanzas |
 | `soporte@neuvi.pe` | Soporte |
 
-El seed también crea unas 36 cuentas más (centros y psicólogos independientes de Lima y regiones) en distintos estados de suscripción, con su equipo, pacientes, agenda, paquetes, pagos, facturas de Neuvi y notas internas. Sus usuarios usan la misma contraseña; los correos se ven en el panel `/admin` o en `npm run db:studio`. Las fechas son relativas al día en que se corre el seed.
+El seed también crea 63 cuentas más (centros y psicólogos independientes de Lima, Arequipa, Trujillo, Cusco, Piura, Chiclayo, Huancayo, Ica, Tacna y Cajamarca) en distintos estados de suscripción, con su equipo, pacientes, agenda, paquetes, pagos, facturas de Neuvi y notas internas: en total unos 2 200 pacientes y 24 500 citas. Sus usuarios usan la misma contraseña; los correos se ven en el panel `/admin` o en `npm run db:studio`. Las fechas son relativas al día en que se corre el seed, así que conviene volver a correrlo antes de una demo.
 
 ## Scripts
 
@@ -73,4 +73,4 @@ El seed también crea unas 36 cuentas más (centros y psicólogos independientes
 - Nadie puede asignarse a sí mismo un paciente con historia clínica de otro profesional, y cada cambio de psicólogo tratante queda en una bitácora visible en la ficha (`src/lib/domain/assignments.ts`).
 - Las contraseñas se guardan con bcrypt y la sesión es una cookie `httpOnly` firmada.
 - Los mensajes de WhatsApp nunca incluyen información clínica.
-- Los datos de salud son *datos sensibles* según la Ley N.º 29733. Antes de un piloto real se debe publicar la política de privacidad.
+- Los datos de salud son *datos sensibles* según la Ley N.º 29733. Los Términos y condiciones (`/terminos`) y la Política de privacidad (`/privacidad`) están publicados; el registro exige aceptarlos y la versión aceptada (`LEGAL_VERSION` en `src/lib/legal.ts`) queda en el historial de la cuenta. Falta completar la razón social, el RUC y el domicilio del titular al constituir la empresa.

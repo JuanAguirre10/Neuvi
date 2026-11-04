@@ -60,6 +60,9 @@ export const REGIONAL_SURNAMES: Record<Region, readonly string[]> = {
   piura: ["Seminario", "Chumacero", "Távara", "Zapata", "Sullón", "Chunga", "Vilela", "Silupú", "Purizaca", "Castillo"],
   chiclayo: ["Llontop", "Ynoñán", "Chafloque", "Damián", "Chapoñán", "Santamaría", "Purisaca", "Vidaurre", "Montenegro"],
   huancayo: ["Ricse", "Huaynate", "Lazo", "Meza", "Cóndor", "Orihuela", "Camarena", "Aliaga", "Vilcahuamán", "Poma"],
+  ica: ["Tataje", "Uchuya", "Pecho", "Ormeño", "Muñante", "Bendezú", "Hernández", "Cabrera", "Yllescas", "Mayaute"],
+  tacna: ["Chambilla", "Coaquira", "Cutipa", "Ticona", "Mamani", "Ayca", "Laura", "Copa", "Quispe", "Flores"],
+  cajamarca: ["Terrones", "Cachi", "Tirado", "Cueva", "Llanos", "Chávez", "Huamán", "Vásquez", "Rojas", "Mendoza"],
 };
 
 /** Pacientes migrantes (carné de extranjería): nombres y apellidos frecuentes en Venezuela. */

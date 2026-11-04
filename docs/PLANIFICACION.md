@@ -26,6 +26,7 @@ Validar con psicólogos independientes y centros psicológicos reales que Neuvi 
 7. **Recordatorios por WhatsApp** mediante enlaces `wa.me` con mensaje prellenado (plantillas editables).
 8. Caja consolidada (plan centro) y reportes básicos.
 9. Landing pública con planes (sin precios: "Contáctanos por WhatsApp").
+10. **Términos y condiciones** (`/terminos`) y **Política de privacidad** (`/privacidad`). El registro exige aceptarlos y guarda la versión aceptada en el evento ALTA de la suscripción.
 
 ### Fuera del alcance
 | Funcionalidad | Decisión |
@@ -145,18 +146,14 @@ La base (tema, esquema, autenticación, layout, librerías comunes) la construye
 | 1 | Base técnica | Proyecto, tema de marca, esquema, auth, layout ✅ |
 | 2 | Módulos en paralelo | Agenda · Pacientes · Negocio y marca ✅ |
 | 3 | Integración | Build limpio, seed de demo, prueba end-to-end (permisos, confidencialidad, cruces) ✅ |
-| 4 | Despliegue | Vercel + Neon, dominio, datos demo |
+| 4 | Despliegue | Vercel + Neon y datos demo ✅ · dominio propio: más adelante |
 | 5 | Piloto | 1 centro + 2–3 psicólogos independientes durante 2 semanas; medir errores de agenda y renovaciones logradas |
 
-## 8.1 Estado al cerrar la sesión (01/10/2026)
+## 8.1 Estado al 04/11/2026
 
-**Listo:** los tres módulos están integrados. El proyecto pasa `typecheck`, `lint` y `build`. Se probaron en el navegador los permisos por rol, la confidencialidad clínica, el bloqueo de cruces de agenda y la creación de notas de evolución.
+**Listo:** la app está en producción (https://neuvi-livid.vercel.app) con el panel `/admin`, el ingreso único, la prueba de 3 meses y las páginas legales. El 04/11/2026 se recorrió en el navegador el flujo principal completo con una cuenta nueva: registro con aceptación de términos, consultorio, alta de un psicólogo, paciente, paquete con pago parcial, cita (y bloqueo de un cruce), cita atendida con descuento de sesión, nota de evolución, caja, renovaciones y activación del plan desde `/admin`.
 
-**Pendiente para la próxima sesión:**
-1. Conectar **Neon**. Hay que pegar las URLs en `.env`: `DATABASE_URL` con `-pooler` y `DATABASE_URL_UNPOOLED` sin él. Luego `npm run db:deploy` y `npm run db:seed`. Hoy `.env` apunta a una base temporal local (puerto 5433) que se pierde al reiniciar.
-2. Probar en el navegador los flujos que aún no se recorrieron: registro de cuenta nueva, registrar pago, crear paquete, agregar miembro del equipo, guardar configuración y plantillas.
-3. Desplegar en **Vercel** (ver `README.md`).
-4. Primer commit del repositorio `neuvi/`, cuando el equipo lo indique.
+**Pendiente:** el piloto (hito 5).
 
 ## 9. Métricas de validación del piloto
 
@@ -167,7 +164,10 @@ La base (tema, esquema, autenticación, layout, librerías comunes) la construye
 
 ## 10. Pendientes
 
-- Definir precios de Plan Individual y Plan Centro (por psicólogo activo).
-- Política de privacidad y términos (Ley N.º 29733 — datos de salud son **datos sensibles**).
+- Definir precios de Plan Individual y Plan Centro (por psicólogo activo). Más adelante.
+- Completar en `/terminos` y `/privacidad` la razón social, el RUC y el domicilio del titular al constituir la empresa (y subir `LEGAL_VERSION` en `src/lib/legal.ts`).
+- Cumplir a mano lo que prometen esas páginas: eliminar los datos de cuentas canceladas a los 12 meses y atender pedidos de copia o eliminación por WhatsApp.
+- Recuperación de contraseña para el administrador de una cuenta (hoy solo el administrador puede resetear la de su equipo).
+- Dominio propio. Más adelante.
 - Evaluar cifrado a nivel de campo para la historia clínica (Neon ya cifra en reposo).
 - Proveedor de WhatsApp Business API para fase 2.

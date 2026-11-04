@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Building2, UserRound } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -88,8 +89,15 @@ export function RegisterForm({ defaultType }: { defaultType: OrgType }) {
         <label className="flex items-start gap-2.5 text-sm text-brand-navy">
           <Checkbox name="consent" className="mt-0.5" />
           <span>
-            Acepto el tratamiento de datos personales conforme a la Ley N.º 29733 y me comprometo a registrar datos de
-            pacientes con su consentimiento.
+            Acepto los{" "}
+            <Link href="/terminos" target="_blank" className="font-medium text-primary hover:underline">
+              Términos y condiciones
+            </Link>{" "}
+            y la{" "}
+            <Link href="/privacidad" target="_blank" className="font-medium text-primary hover:underline">
+              Política de privacidad
+            </Link>
+            , y me comprometo a registrar datos de pacientes con su consentimiento (Ley N.º 29733).
           </span>
         </label>
         {e.consent ? <p className="text-xs text-destructive">{e.consent[0]}</p> : null}
