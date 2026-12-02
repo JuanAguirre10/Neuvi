@@ -2,8 +2,10 @@ import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { todayKey } from "@/lib/dates";
+import { NEUVI_SOCIAL } from "@/lib/social";
 import { NEUVI_WHATSAPP, formatPhone, neuviContactLink } from "@/lib/whatsapp";
 import { LANDING_NAV } from "./nav";
+import { SocialIcon } from "./social-icons";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
 export function SiteFooter() {
@@ -50,6 +52,21 @@ export function SiteFooter() {
             <MapPin className="size-4 text-primary" />
             Lima – Perú
           </p>
+          <div className="mt-1 grid gap-2">
+            {NEUVI_SOCIAL.map((s) => (
+              <a
+                key={s.network}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${s.label} de Neuvi`}
+                className="flex items-center gap-2 text-muted-foreground hover:text-primary"
+              >
+                <SocialIcon network={s.network} className="text-primary" />
+                {s.label} {s.handle}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
       <div className="border-t">

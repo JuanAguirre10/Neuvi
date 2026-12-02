@@ -118,8 +118,20 @@ export default async function PlanPage() {
                   <p className="mt-1.5 text-sm text-muted-foreground">{plan.description}</p>
 
                   <div className="mt-5 rounded-xl bg-muted/60 px-4 py-3">
-                    <p className="text-xl font-bold text-brand-navy-deep">{PRICE_PENDING_LABEL}</p>
-                    <p className="text-xs text-muted-foreground">{plan.billingNote} · Consúltanos</p>
+                    {plan.price ? (
+                      <>
+                        <p className="text-brand-navy-deep">
+                          <span className="text-xl font-bold">{plan.price.amount}</span>{" "}
+                          <span className="text-xs text-muted-foreground">{plan.price.period}</span>
+                        </p>
+                        <p className="text-xs text-muted-foreground">{plan.price.detail}</p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-xl font-bold text-brand-navy-deep">{PRICE_PENDING_LABEL}</p>
+                        <p className="text-xs text-muted-foreground">{plan.billingNote} · Consúltanos</p>
+                      </>
+                    )}
                   </div>
 
                   <ul className="mt-5 grid flex-1 gap-2.5">

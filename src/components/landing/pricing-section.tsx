@@ -14,7 +14,7 @@ export function PricingSection() {
         <SectionHeading
           eyebrow="Planes"
           title="Un plan para cada tipo de práctica"
-          description="Estamos en etapa piloto: los precios se definirán junto con nuestros primeros usuarios. Pruébalo gratis y conversemos por WhatsApp."
+          description="El Plan Centro tiene un precio fijo por centro: hasta 10 psicólogos sin pagar por cada uno. Pruébalo gratis y conversemos por WhatsApp."
         />
 
         {/* Prueba gratuita */}
@@ -63,10 +63,22 @@ export function PricingSection() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{plan.description}</p>
 
                 <div className="mt-6 rounded-2xl bg-muted/60 px-4 py-3">
-                  <p className="text-2xl font-bold tracking-tight text-brand-navy-deep">{PRICE_PENDING_LABEL}</p>
-                  <p className="mt-0.5 text-sm text-muted-foreground">
-                    {plan.billingNote} · <span className="font-medium text-brand-navy">Consúltanos</span>
-                  </p>
+                  {plan.price ? (
+                    <>
+                      <p className="text-brand-navy-deep">
+                        <span className="text-3xl font-bold tracking-tight">{plan.price.amount}</span>{" "}
+                        <span className="text-sm text-muted-foreground">{plan.price.period}</span>
+                      </p>
+                      <p className="mt-1 text-sm text-muted-foreground">{plan.price.detail}</p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-2xl font-bold tracking-tight text-brand-navy-deep">{PRICE_PENDING_LABEL}</p>
+                      <p className="mt-0.5 text-sm text-muted-foreground">
+                        {plan.billingNote} · <span className="font-medium text-brand-navy">Consúltanos</span>
+                      </p>
+                    </>
+                  )}
                 </div>
 
                 <ul className="mt-6 grid flex-1 gap-3">

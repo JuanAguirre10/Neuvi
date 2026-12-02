@@ -1,5 +1,5 @@
-// Planes de Neuvi. Los precios aún no están definidos (ver docs/PLANIFICACION.md):
-// la UI muestra "Precio por definir" y la activación se coordina por WhatsApp.
+// Planes de Neuvi. El Plan Centro tiene precio de lista; el Plan Individual sigue
+// "por definir" y su activación se coordina por WhatsApp.
 // Se usa en la landing (#planes) y en /app/configuracion/plan.
 
 export const PRICE_PENDING_LABEL = "Precio por definir";
@@ -9,6 +9,15 @@ export const TRIAL_LABEL = "3 meses";
 
 export type PlanKey = "INDIVIDUAL" | "CENTRO";
 
+export type PlanPrice = {
+  /** "S/ 289" */
+  amount: string;
+  /** "al mes por centro" */
+  period: string;
+  /** Detalle bajo el precio. */
+  detail: string;
+};
+
 export type PlanInfo = {
   key: PlanKey;
   name: string;
@@ -16,6 +25,8 @@ export type PlanInfo = {
   description: string;
   /** Nota de cobro que acompaña al precio. */
   billingNote: string;
+  /** Precio de lista. Sin precio se muestra "Precio por definir". */
+  price?: PlanPrice;
   features: string[];
   /** Destino de registro desde la landing. */
   signupHref: string;
@@ -43,7 +54,12 @@ export const PLANS: PlanInfo[] = [
     name: "Plan Centro Psicológico",
     audience: "Centros con varios profesionales",
     description: "Para centros que coordinan varios psicólogos, consultorios y recepción en un mismo lugar.",
-    billingNote: "Se cobra por psicólogo activo",
+    billingNote: "Precio fijo por centro",
+    price: {
+      amount: "S/ 289",
+      period: "al mes por centro",
+      detail: "Incluye hasta 10 psicólogos. Desde el 11.º, S/ 40 al mes por cada uno. IGV incluido.",
+    },
     features: [
       "Todo lo del Plan Individual",
       "Varios psicólogos, consultorios y recepción",

@@ -25,7 +25,7 @@ Validar con psicólogos independientes y centros psicológicos reales que Neuvi 
 6. Panel de **renovaciones** (paquetes con ≤ N sesiones restantes, configurable).
 7. **Recordatorios por WhatsApp** mediante enlaces `wa.me` con mensaje prellenado (plantillas editables).
 8. Caja consolidada (plan centro) y reportes básicos.
-9. Landing pública con planes (sin precios: "Contáctanos por WhatsApp").
+9. Landing pública con planes (Plan Centro: S/ 289 al mes hasta 10 psicólogos; Plan Individual "por definir") y redes sociales en el pie.
 10. **Términos y condiciones** (`/terminos`) y **Política de privacidad** (`/privacidad`). El registro exige aceptarlos y guarda la versión aceptada en el evento ALTA de la suscripción.
 
 ### Fuera del alcance
@@ -35,7 +35,7 @@ Validar con psicólogos independientes y centros psicológicos reales que Neuvi 
 | Asistente automático fuera de horario | Fase 2 — requiere API de WhatsApp Business. |
 | Envío automático de WhatsApp (sin clic) | Fase 2 — misma dependencia. En el MVP el personal envía con un clic. |
 | Cobro de la suscripción en línea | Fase 2 — en el piloto se activa el plan manualmente vía WhatsApp. |
-| Precios de los planes | **Pendiente de definir.** La UI muestra "Precio por definir / Contáctanos". |
+| Precio del Plan Individual | **Pendiente de definir.** La UI muestra "Precio por definir / Contáctanos". El Plan Centro cuesta S/ 289 al mes hasta 10 psicólogos y S/ 40 por cada uno desde el 11.º (IGV incluido). |
 | Portal del paciente / reservas online | Fase 2. |
 
 **WhatsApp de contacto de Neuvi:** +51 972 540 056 (variable `NEXT_PUBLIC_NEUVI_WHATSAPP`).
@@ -164,7 +164,8 @@ La base (tema, esquema, autenticación, layout, librerías comunes) la construye
 
 ## 10. Pendientes
 
-- Definir precios de Plan Individual y Plan Centro (por psicólogo activo). Más adelante.
+- Definir el precio del Plan Individual. Más adelante.
+- Crear las cuentas de Facebook, Instagram y TikTok `neuvi.pe` que enlaza el pie de la landing (`src/lib/social.ts`).
 - Completar en `/terminos` y `/privacidad` la razón social, el RUC y el domicilio del titular al constituir la empresa (y subir `LEGAL_VERSION` en `src/lib/legal.ts`).
 - Cumplir a mano lo que prometen esas páginas: eliminar los datos de cuentas canceladas a los 12 meses y atender pedidos de copia o eliminación por WhatsApp.
 - Recuperación de contraseña para el administrador de una cuenta (hoy solo el administrador puede resetear la de su equipo).
