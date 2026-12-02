@@ -165,7 +165,7 @@ La base (tema, esquema, autenticación, layout, librerías comunes) la construye
 ## 10. Pendientes
 
 - Definir el precio del Plan Individual. Más adelante.
-- Crear las cuentas de Facebook, Instagram y TikTok `neuvi.pe` que enlaza el pie de la landing (`src/lib/social.ts`).
+- Crear las cuentas de Facebook, Instagram y TikTok `neuvi.pe` y el correo `hola@neuvi.pe` que muestra el pie de la landing (`src/lib/social.ts`).
 - Completar en `/terminos` y `/privacidad` la razón social, el RUC y el domicilio del titular al constituir la empresa (y subir `LEGAL_VERSION` en `src/lib/legal.ts`).
 - Cumplir a mano lo que prometen esas páginas: eliminar los datos de cuentas canceladas a los 12 meses y atender pedidos de copia o eliminación por WhatsApp.
 - Recuperación de contraseña para el administrador de una cuenta (hoy solo el administrador puede resetear la de su equipo).

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { todayKey } from "@/lib/dates";
-import { NEUVI_SOCIAL } from "@/lib/social";
+import { NEUVI_EMAIL, NEUVI_SOCIAL } from "@/lib/social";
 import { NEUVI_WHATSAPP, formatPhone, neuviContactLink } from "@/lib/whatsapp";
 import { LANDING_NAV } from "./nav";
 import { SocialIcon } from "./social-icons";
@@ -47,6 +47,10 @@ export function SiteFooter() {
           >
             <WhatsAppIcon className="text-success" />
             {formatPhone(NEUVI_WHATSAPP)}
+          </a>
+          <a href={`mailto:${NEUVI_EMAIL}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary">
+            <Mail className="size-4 text-primary" />
+            {NEUVI_EMAIL}
           </a>
           <p className="flex items-center gap-2 text-muted-foreground">
             <MapPin className="size-4 text-primary" />

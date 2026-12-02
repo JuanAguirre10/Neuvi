@@ -1,4 +1,6 @@
-// Redes sociales de Neuvi. Se muestran en el pie de la landing.
+// Redes sociales y correo de Neuvi. Se muestran en el pie de la landing.
+
+export const NEUVI_EMAIL = "hola@neuvi.pe";
 
 export type SocialNetwork = "facebook" | "instagram" | "tiktok";
 
